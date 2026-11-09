@@ -1,0 +1,17 @@
+name: an unsupported filter predicate returns is_error in stdio without calling out
+server:
+  command: node
+  args: [dist/index.js]
+  env:
+    MYITPROCESS_API_KEY: mitp-eval-key-not-real-00000000000000
+assert:
+  tool: myitprocess_recommendations_list
+  args:
+    filters:
+      - field: status
+        predicate: like
+        condition: Accepted
+  expect:
+    is_error: true
+    contains: ["predicate"]
+timeout: 30s
