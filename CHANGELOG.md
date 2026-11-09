@@ -17,3 +17,9 @@ Released versions are appended by semantic-release from Conventional Commits.
 - Gateway mode (`AUTH_MODE=gateway`) takes the key only from `X-MyITprocess-Api-Key` and never reads the environment. The key is sent upstream as `MITP-API-KEY`.
 - Security contract from the WYRE-AI fleet template: S2S HMAC verification that fails closed, `X-Conduit-Tool-Tiers` that can only narrow, refused redirects, a bounded upstream read (4 MiB), redaction of the key in tool output and logs, and structural truncation that keeps `page`, `pageSize` and `totalCount`.
 - Vendor error mapping that keeps the HTTP status, the vendor message or validation fields, `Retry-After`, and any request or trace id. A 429 is reported, not retried, because the 50 requests/minute limit is shared by every integration that uses the MSP's key.
+
+### Fixed
+
+- JWT redaction is now a linear single-pass scanner instead of a backtracking regex that was quadratic on vendor text such as `'-eyJ'` repeated (100k characters took about 3 s; 4M characters now take about 6 ms). JWTs glued to other text or to each other (no separator, or after a dotted `eyJ...` prefix) are now redacted in full instead of leaking their payload and signature.
+- Structural truncation redacts each list item once instead of re-redacting the whole page on every binary-search step, also shrinks top-level arrays, and when the first item alone exceeds the cap returns it cut as clearly marked text (`truncated_item`) with the pagination fields, instead of an empty page.
+- The HTTP transport answers a malformed request target (for example `//h:99999/`) with 400. It used to throw in the async request handler, an unhandled rejection that could take the process down.
