@@ -184,7 +184,16 @@ export async function startHttpServer(config: HttpConfig = resolveHttpConfig()):
   const toolset = getDefaultToolset();
 
   const httpServer = createHttpServer(async (req, res) => {
-    const pathname = new URL(req.url || '/', 'http://localhost').pathname;
+    // Parsed before any await and inside try/catch: a malformed request target
+    // such as `//h:99999/` makes new URL throw, which in this async handler
+    // would be an unhandled rejection (and crash the process) instead of a 400.
+    let pathname: string;
+    try {
+      pathname = new URL(req.url || '/', 'http://localhost').pathname;
+    } catch {
+      sendJson(res, 400, { error: 'Bad request: malformed request target.' });
+      return;
+    }
 
     if (pathname === '/health') {
       // Liveness only: unauthenticated, reads no credentials.

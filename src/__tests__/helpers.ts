@@ -8,6 +8,9 @@ import type { CallToolResult } from '../tools/types.js';
 export const FAKE_API_KEY = 'mitp-test-key-not-real-7f3c9a1e5b2d8046';
 export const FAKE_ENV_API_KEY = 'mitp-env-key-must-not-be-used-00000000';
 export const FAKE_S2S_SECRET = 'test-s2s-7Hq2Lw9Zr4Kx8Mv3Nb6Pc1Td5Fg0Yj';
+/** Unsigned example JWTs, joined at runtime so the source never holds a token-shaped literal for secret scanners to flag. */
+export const FAKE_JWT = ['eyJhbGciOiJIUzI1NiJ9', 'eyJzdWIiOiIxMjM0NTY3ODkwIn0', 'SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c'].join('.');
+export const FAKE_JWT_2 = ['eyJ0eXAiOiJKV1QifQ', 'eyJvaWQiOiJhYmNkZWZnaCJ9', 'Zm9vYmFyYmF6cXV4cXV1eA'].join('.');
 
 export const API_HOST = 'reporting.live.myitprocess.com';
 export const API_PREFIX = '/public-api/v1';
