@@ -115,4 +115,4 @@ Tests mock `fetch` and make no network calls.
 
 ## License
 
-MIT
+Apache-2.0
