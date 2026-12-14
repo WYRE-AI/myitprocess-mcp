@@ -8,6 +8,10 @@ Released versions are appended by semantic-release from Conventional Commits.
 
 ## [Unreleased]
 
+### Security
+
+- Bump vite to 7.3.8 (via lockfile refresh) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
+
 ### Added
 
 - Read-only MCP server for the myITprocess (Kaseya) public API (WYREAI-501), with stdio and stateless streamable HTTP (Conduit gateway) transports.
