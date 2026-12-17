@@ -27,3 +27,8 @@ Released versions are appended by semantic-release from Conventional Commits.
 - JWT redaction is now a linear single-pass scanner instead of a backtracking regex that was quadratic on vendor text such as `'-eyJ'` repeated (100k characters took about 3 s; 4M characters now take about 6 ms). JWTs glued to other text or to each other (no separator, or after a dotted `eyJ...` prefix) are now redacted in full instead of leaking their payload and signature.
 - Structural truncation redacts each list item once instead of re-redacting the whole page on every binary-search step, also shrinks top-level arrays, and when the first item alone exceeds the cap returns it cut as clearly marked text (`truncated_item`) with the pagination fields, instead of an empty page.
 - The HTTP transport answers a malformed request target (for example `//h:99999/`) with 400. It used to throw in the async request handler, an unhandled rejection that could take the process down.
+
+### Changed
+
+- Release images are now signed with cosign keyless signing (Sigstore, GitHub OIDC), by digest. The release workflow pin moves to `WYRE-AI/reusable-workflows@4c8ca03`, and the caller grants `actions: read` where it was missing. See "Verifying the image" in the README.
+
