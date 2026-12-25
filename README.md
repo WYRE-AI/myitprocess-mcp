@@ -143,4 +143,4 @@ prints the digest and this command with the values filled in.
 
 ## License
 
-MIT
+Apache-2.0
